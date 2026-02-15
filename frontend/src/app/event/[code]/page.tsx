@@ -9,7 +9,7 @@ type Step = 'welcome' | 'selfie' | 'processing' | 'photos' | 'error';
 export default function GuestEventPage() {
   const params = useParams();
   const accessCode = params.code as string;
-  
+
   const [step, setStep] = useState<Step>('welcome');
   const [eventName, setEventName] = useState('');
   const [eventDate, setEventDate] = useState<string | undefined>();
@@ -19,7 +19,7 @@ export default function GuestEventPage() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [processingMessage, setProcessingMessage] = useState('');
-  
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -81,10 +81,10 @@ export default function GuestEventPage() {
         canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Failed to create blob')), 'image/jpeg', 0.9);
       });
       const file = new File([blob], 'selfie.jpg', { type: 'image/jpeg' });
-      
+
       // Upload selfie first
       await apiClient.uploadSelfie(sessionId, file);
-      
+
       setProcessingMessage('Finding your photos...');
       // Then find matching photos
       const result = await apiClient.findMatchingPhotos(sessionId);
@@ -137,7 +137,7 @@ export default function GuestEventPage() {
           <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>😕</div>
           <h2 style={{ fontSize: '1.25rem', fontWeight: '600', marginBottom: '0.5rem' }}>Oops!</h2>
           <p style={{ color: 'var(--muted-foreground)', marginBottom: '1.5rem' }}>{error}</p>
-          <button onClick={() => window.location.reload()} className="btn btn-primary">Try Again</button>
+          <button onClick={() => window.location.reload()} className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">Try Again</button>
         </div>
       </div>
     );
@@ -153,7 +153,7 @@ export default function GuestEventPage() {
             {eventDate && <p style={{ color: 'var(--muted-foreground)', marginBottom: '0.25rem' }}>{new Date(eventDate).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>}
             {location && <p style={{ color: 'var(--muted-foreground)', marginBottom: '1.5rem' }}>📍 {location}</p>}
             <p style={{ marginBottom: '1.5rem' }}>Take a quick selfie and we&apos;ll find all photos with you in them!</p>
-            <button onClick={() => setStep('selfie')} className="btn btn-primary" style={{ width: '100%' }}>Find My Photos</button>
+            <button onClick={() => setStep('selfie')} className="inline-flex w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">Find My Photos</button>
           </div>
         </div>
       )}
@@ -172,8 +172,8 @@ export default function GuestEventPage() {
               <p style={{ marginBottom: '1rem', color: 'var(--muted-foreground)' }}>Position your face in the oval and take a selfie</p>
               {error && <p style={{ color: '#ef4444', marginBottom: '1rem', fontSize: '0.875rem' }}>{error}</p>}
               <div style={{ display: 'flex', gap: '0.5rem' }}>
-                <button onClick={() => setStep('welcome')} className="btn btn-secondary" style={{ flex: 1 }}>Back</button>
-                <button onClick={captureSelfie} className="btn btn-primary" style={{ flex: 2 }}>📷 Take Selfie</button>
+                <button onClick={() => setStep('welcome')} className="inline-flex flex-1 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-sm hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">Back</button>
+                <button onClick={captureSelfie} className="inline-flex flex-1 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">📷 Take Selfie</button>
               </div>
             </div>
           </div>
@@ -202,7 +202,7 @@ export default function GuestEventPage() {
           </div>
           {photos.length === 0 ? (
             <div style={{ textAlign: 'center' }}>
-              <button onClick={() => setStep('selfie')} className="btn btn-primary">Try Again</button>
+              <button onClick={() => setStep('selfie')} className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">Try Again</button>
             </div>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1rem' }}>
@@ -218,14 +218,14 @@ export default function GuestEventPage() {
                     )}
                   </div>
                   <div style={{ padding: '0.75rem' }}>
-                    <button onClick={() => downloadPhoto(photo.photoId, `photo-${index + 1}.jpg`)} className="btn btn-secondary" style={{ width: '100%', fontSize: '0.875rem' }}>⬇️ Download</button>
+                    <button onClick={() => downloadPhoto(photo.photoId, `photo-${index + 1}.jpg`)} className="inline-flex w-full items-center justify-center rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium shadow-sm hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2" style={{ fontSize: '0.875rem' }}>⬇️ Download</button>
                   </div>
                 </div>
               ))}
             </div>
           )}
           <div style={{ textAlign: 'center', marginTop: '2rem', paddingBottom: '2rem' }}>
-            <button onClick={() => setStep('selfie')} className="btn btn-secondary">🔄 Find More Photos</button>
+            <button onClick={() => setStep('selfie')} className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-sm hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">🔄 Find More Photos</button>
           </div>
         </div>
       )}

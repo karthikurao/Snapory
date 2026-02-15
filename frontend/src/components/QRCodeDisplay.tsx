@@ -2,6 +2,7 @@
 
 import { QRCodeSVG } from 'qrcode.react';
 import { useState } from 'react';
+import { Download, Copy, Check, AlertCircle } from 'lucide-react';
 
 interface QRCodeDisplayProps {
   eventCode: string;
@@ -26,7 +27,7 @@ export default function QRCodeDisplay({ eventCode, eventName, size = 200 }: QRCo
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     const img = new Image();
-    
+
     img.onload = () => {
       canvas.width = size * 2;
       canvas.height = size * 2;
@@ -34,21 +35,21 @@ export default function QRCodeDisplay({ eventCode, eventName, size = 200 }: QRCo
         ctx.fillStyle = 'white';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0, size * 2, size * 2);
-        
+
         const link = document.createElement('a');
         link.download = `${eventName.replace(/\s+/g, '-')}-qr-code.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       }
     };
-    
+
     img.src = 'data:image/svg+xml;base64,' + btoa(svgData);
   };
 
   const copyLink = async () => {
     const successMsg = 'Link copied to clipboard!';
     const errorMsg = `Failed to copy link. Please copy it manually: ${eventUrl}`;
-    
+
     try {
       await navigator.clipboard.writeText(eventUrl);
       showCopyMessage(successMsg, 'success');
@@ -63,7 +64,7 @@ export default function QRCodeDisplay({ eventCode, eventName, size = 200 }: QRCo
         textArea.select();
         const success = document.execCommand('copy');
         document.body.removeChild(textArea);
-        
+
         if (success) {
           showCopyMessage(successMsg, 'success');
         } else {
@@ -77,16 +78,9 @@ export default function QRCodeDisplay({ eventCode, eventName, size = 200 }: QRCo
   };
 
   return (
-    <div style={{ textAlign: 'center' }}>
+    <div className="text-center">
       {/* QR Code */}
-      <div style={{
-        display: 'inline-block',
-        padding: '1.5rem',
-        backgroundColor: 'white',
-        borderRadius: 'var(--radius)',
-        boxShadow: 'var(--shadow)',
-        marginBottom: '1.5rem'
-      }}>
+      <div className="inline-block p-6 bg-white rounded-xl shadow-sm border border-border mb-6">
         <QRCodeSVG
           id="event-qr-code"
           value={eventUrl}
@@ -99,85 +93,44 @@ export default function QRCodeDisplay({ eventCode, eventName, size = 200 }: QRCo
       </div>
 
       {/* Event Code */}
-      <div style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '0.5rem',
-        padding: '0.75rem 1.25rem',
-        backgroundColor: 'var(--card-bg)',
-        borderRadius: 'var(--radius)',
-        border: '1px solid var(--border)',
-        marginBottom: '1.5rem',
-        fontFamily: 'monospace',
-        fontSize: '1.25rem',
-        fontWeight: 600,
-        letterSpacing: '0.15em'
-      }}>
-        {eventCode}
+      <div className="flex flex-col items-center gap-2 mb-6">
+        <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Event Code</span>
+        <div className="inline-flex items-center px-6 py-3 bg-secondary rounded-lg border border-input font-mono text-2xl font-bold tracking-widest text-foreground">
+          {eventCode}
+        </div>
       </div>
 
       {/* Action Buttons */}
-      <div style={{ 
-        display: 'flex', 
-        gap: '0.75rem', 
-        justifyContent: 'center',
-        flexWrap: 'wrap'
-      }}>
+      <div className="flex flex-wrap justify-center gap-3">
         <button
           onClick={downloadQRCode}
-          className="btn"
-          style={{
-            backgroundColor: 'white',
-            border: '1px solid var(--border)'
-          }}
+          className="inline-flex items-center justify-center h-10 px-4 py-2 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '0.5rem' }}>
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
+          <Download className="mr-2 h-4 w-4" />
           Download QR
         </button>
-        
+
         <button
           onClick={copyLink}
-          className="btn"
-          style={{
-            backgroundColor: 'white',
-            border: '1px solid var(--border)'
-          }}
+          className="inline-flex items-center justify-center h-10 px-4 py-2 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '0.5rem' }}>
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
+          <Copy className="mr-2 h-4 w-4" />
           Copy Link
         </button>
       </div>
 
       {/* URL Display */}
-      <p style={{
-        marginTop: '1rem',
-        fontSize: '0.8125rem',
-        color: 'var(--muted-foreground)',
-        wordBreak: 'break-all'
-      }}>
+      <p className="mt-4 text-xs text-muted-foreground break-all max-w-sm mx-auto">
         {eventUrl}
       </p>
 
       {/* Copy message notification */}
       {copyMessage && (
-        <div style={{
-          marginTop: '1rem',
-          padding: '0.75rem 1rem',
-          fontSize: '0.875rem',
-          color: copyMessage.type === 'success' ? 'var(--success-foreground)' : 'var(--destructive-foreground)',
-          backgroundColor: copyMessage.type === 'success' ? 'var(--success-light)' : 'var(--destructive-light)',
-          border: `1px solid ${copyMessage.type === 'success' ? 'var(--success)' : 'var(--destructive)'}`,
-          borderRadius: 'var(--radius)',
-          textAlign: 'center',
-          animation: 'fadeIn 0.3s ease'
-        }}>
+        <div className={`mt-4 px-4 py-2 text-sm rounded-md inline-flex items-center gap-2 animate-in fade-in slide-in-from-bottom-1 ${copyMessage.type === 'success'
+            ? 'text-green-600 bg-green-50 border border-green-200 dark:bg-green-900/20 dark:border-green-900/30 dark:text-green-400'
+            : 'text-destructive bg-destructive/10 border border-destructive/20'
+          }`}>
+          {copyMessage.type === 'success' ? <Check className="h-4 w-4" /> : <AlertCircle className="h-4 w-4" />}
           {copyMessage.text}
         </div>
       )}

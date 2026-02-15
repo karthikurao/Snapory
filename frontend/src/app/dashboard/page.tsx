@@ -22,7 +22,7 @@ export default function DashboardPage() {
   useEffect(() => {
     const loadEvents = async () => {
       if (!isAuthenticated) return;
-      
+
       try {
         const data = await apiClient.getEvents();
         setEvents(data);
@@ -58,7 +58,7 @@ export default function DashboardPage() {
             Manage your events and photos
           </p>
         </div>
-        <Link href="/create-event" className="btn btn-primary">
+        <Link href="/create-event" className="inline-flex justify-center rounded-md border border-transparent bg-primary py-2 px-4 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
           + Create Event
         </Link>
       </div>
@@ -90,15 +90,15 @@ export default function DashboardPage() {
           <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
             Create your first event to start uploading photos
           </p>
-          <Link href="/create-event" className="btn btn-primary">
+          <Link href="/create-event" className="inline-flex justify-center rounded-md border border-transparent bg-primary py-2 px-4 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
             Create Your First Event
           </Link>
         </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
           {events.map((event) => (
-            <Link 
-              key={event.eventId} 
+            <Link
+              key={event.eventId}
               href={`/dashboard/${event.eventId}`}
               className="card"
               style={{ textDecoration: 'none', color: 'inherit', transition: 'transform 0.2s, box-shadow 0.2s' }}
@@ -131,9 +131,9 @@ export default function DashboardPage() {
                 </p>
               )}
 
-              <div style={{ 
-                display: 'grid', 
-                gridTemplateColumns: 'repeat(3, 1fr)', 
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, 1fr)',
                 gap: '0.5rem',
                 padding: '0.75rem',
                 background: 'var(--background-secondary)',
@@ -156,9 +156,9 @@ export default function DashboardPage() {
 
               <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
                 <span style={{ color: 'var(--text-muted)' }}>Guest Code: </span>
-                <code style={{ 
-                  background: 'var(--background-secondary)', 
-                  padding: '0.25rem 0.5rem', 
+                <code style={{
+                  background: 'var(--background-secondary)',
+                  padding: '0.25rem 0.5rem',
                   borderRadius: '4px',
                   fontFamily: 'monospace',
                   fontWeight: '600'

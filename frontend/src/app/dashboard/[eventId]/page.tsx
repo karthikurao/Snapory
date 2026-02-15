@@ -14,7 +14,7 @@ export default function EventDetailPage() {
   const params = useParams();
   const eventId = params.eventId as string;
   const { isLoading: authLoading, isAuthenticated } = useAuth();
-  
+
   const [event, setEvent] = useState<Event | null>(null);
   const [stats, setStats] = useState<EventStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -112,7 +112,7 @@ export default function EventDetailPage() {
       <div className="container" style={{ paddingTop: '100px' }}>
         <div className="card" style={{ textAlign: 'center', padding: '3rem' }}>
           <h2 style={{ color: '#ef4444' }}>{error || 'Event not found'}</h2>
-          <Link href="/dashboard" className="btn btn-secondary" style={{ marginTop: '1rem' }}>
+          <Link href="/dashboard" className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-sm hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2" style={{ marginTop: '1rem' }}>
             Back to Dashboard
           </Link>
         </div>
@@ -196,7 +196,7 @@ export default function EventDetailPage() {
               <p style={{ fontSize: '0.875rem', color: 'var(--muted-foreground)' }}>Access Code</p>
               <code style={{ fontSize: '1.5rem', fontWeight: '700', fontFamily: 'monospace' }}>{event.guestAccessCode}</code>
             </div>
-            <button onClick={copyGuestLink} className="btn btn-secondary" style={{ marginTop: '1rem', width: '100%' }}>
+            <button onClick={copyGuestLink} className="inline-flex w-full items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-sm hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2" style={{ marginTop: '1rem' }}>
               Copy Guest Link
             </button>
           </div>
@@ -207,7 +207,7 @@ export default function EventDetailPage() {
         <div className="card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
             <h3 style={{ fontSize: '1.125rem', fontWeight: '600' }}>Photos ({event.photos?.length || 0})</h3>
-            <button onClick={() => setActiveTab('upload')} className="btn btn-primary">+ Upload</button>
+            <button onClick={() => setActiveTab('upload')} className="hidden sm:inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">+ Upload</button>
           </div>
           {!event.photos?.length ? (
             <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--muted-foreground)' }}>
@@ -251,7 +251,7 @@ export default function EventDetailPage() {
               )}
             </div>
           )}
-          <button onClick={handleUpload} disabled={!uploadFiles.length || isUploading} className="btn btn-primary" style={{ width: '100%' }}>
+          <button onClick={handleUpload} disabled={!uploadFiles.length || isUploading} className="inline-flex w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed">
             {isUploading ? 'Uploading...' : 'Upload Photos'}
           </button>
         </div>

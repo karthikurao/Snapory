@@ -84,7 +84,7 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            className="btn btn-primary"
+            className="inline-flex justify-center w-full rounded-md border border-transparent bg-primary py-2 px-4 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
             style={{ width: '100%', marginTop: '0.5rem' }}
             disabled={isLoading}
           >
