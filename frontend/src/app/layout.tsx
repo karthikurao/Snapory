@@ -1,7 +1,7 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { AuthProvider } from '@/lib/auth-context';
-import Navigation from '@/components/Navigation';
+import ClientLayout from '@/components/ClientLayout';
 
 export const metadata: Metadata = {
   title: 'Snapory | Event Photography Platform',
@@ -25,10 +25,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`font-sans bg-background text-foreground antialiased min-h-screen flex flex-col`}>
         <AuthProvider>
-          <Navigation />
-          <main className="flex-1 pt-16">
+          <ClientLayout>
             {children}
-          </main>
+          </ClientLayout>
         </AuthProvider>
       </body>
     </html>
