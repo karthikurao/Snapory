@@ -1,0 +1,76 @@
+name: Create Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+      prerelease:
+        description: 'Mark as pre-release'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create tag and release
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const version = '${{ inputs.version }}';
+            const tag = `v${version}`;
+            const prerelease = ${{ inputs.prerelease }};
+
+            // Create the git tag
+            const sha = context.sha;
+            await github.rest.git.createRef({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              ref: `refs/tags/${tag}`,
+              sha: sha,
+            });
+            console.log(`Created tag: ${tag}`);
+
+            // Read CHANGELOG.md for release notes
+            const fs = require('fs');
+            let body = '';
+            try {
+              const changelog = fs.readFileSync('CHANGELOG.md', 'utf8');
+              const versionHeader = `## [${version}]`;
+              const startIdx = changelog.indexOf(versionHeader);
+              if (startIdx !== -1) {
+                const nextHeader = changelog.indexOf('\n## [', startIdx + 1);
+                body = nextHeader !== -1
+                  ? changelog.substring(startIdx, nextHeader).trim()
+                  : changelog.substring(startIdx).trim();
+              }
+            } catch (e) {
+              console.log('CHANGELOG.md not found, using default body');
+            }
+
+            if (!body) {
+              body = `## Snapory ${tag}\n\nRelease ${tag} of Snapory - The Premium AI Event Photo Platform.`;
+            }
+
+            // Create the release
+            const release = await github.rest.repos.createRelease({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              tag_name: tag,
+              name: `Snapory ${tag}`,
+              body: body,
+              draft: false,
+              prerelease: prerelease,
+              make_latest: prerelease ? 'false' : 'true',
+            });
+            console.log(`Created release: ${release.data.html_url}`);
