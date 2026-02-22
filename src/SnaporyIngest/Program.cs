@@ -38,8 +38,8 @@ var s3Config = new AmazonS3Config
     ForcePathStyle = true
 };
 
-var accessKey = builder.Configuration["S3:AccessKey"] ?? "demo";
-var secretKey = builder.Configuration["S3:SecretKey"] ?? "demo";
+var accessKey = builder.Configuration["S3:AccessKey"] ?? "";
+var secretKey = builder.Configuration["S3:SecretKey"] ?? "";
 var credentials = new BasicAWSCredentials(accessKey, secretKey);
 
 builder.Services.AddSingleton<IAmazonS3>(new AmazonS3Client(credentials, s3Config));
